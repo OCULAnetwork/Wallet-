@@ -131,6 +131,9 @@ nav button svg{width:26px;height:26px}nav button.on{color:var(--blue)}
 <div class="toast" id="toast"></div>
 <input type="file" id="imp" accept="application/json" hidden>
 <script>
+window.__errs=[];window.addEventListener('error',function(e){window.__errs.push((e.message||'error')+' @'+(e.lineno||'?'));var b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:#ff3b30;color:#fff;padding:10px 12px;border-radius:12px;font:13px/1.35 -apple-system,sans-serif';document.body.appendChild(b);}b.textContent='iWallet error: '+window.__errs.join(' | ')+' — send a screenshot';});
+</script>
+<script>
 {
 /* ================= data ================= */
 const KEY = 'pocket_v1', DAY = 86400000;
