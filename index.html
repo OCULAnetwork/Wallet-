@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Pocket">
-<title>Pocket</title>
+<meta name="apple-mobile-web-app-title" content="iWallet">
+<title>iWallet</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -57,7 +57,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:12px 4px 5px}
 /* cards */
 .stack{position:relative;margin-top:14px}
 .wcard{position:relative;display:block;width:100%;aspect-ratio:1.586;border-radius:18px;padding:18px 20px;color:#fff;text-align:left;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;transition:transform .25s ease}
-.wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%);pointer-events:none}
+.wcard::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(115deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%);pointer-events:none}
 .stack .wcard{position:absolute;left:0;right:0}
 .stack .wcard:active{transform:translateY(-6px)}
 .wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:1}
@@ -76,8 +76,8 @@ nav button{flex:1;max-width:130px;background:none;border-radius:0;flex-direction
 nav button svg{width:26px;height:26px}nav button.on{color:var(--blue)}
 .fab{position:fixed;right:20px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:31;width:58px;height:58px;border-radius:50%;padding:0;background:var(--blue);color:#fff;font-size:32px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 /* sheet */
-.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:min(640px,100%);max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+.scrim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(640px,100%);max-height:94vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:16px 16px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 8px}
 .shead{display:flex;justify-content:space-between;align-items:center}.shead b{font-size:17px}
@@ -107,11 +107,13 @@ nav button svg{width:26px;height:26px}nav button.on{color:var(--blue)}
 .meter{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;border-radius:9px}
 .tip{background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;font-size:15px}
 /* lock + onboarding */
-.lock,.onb{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.lock,.onb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
+.lock>:first-child,.onb>:first-child{margin-top:auto}.lock>:last-child,.onb>:last-child{margin-bottom:auto}
+@media(max-height:700px){.onb>img{width:72px!important;height:72px!important;border-radius:17px!important}.onb h1{font-size:28px;margin-top:10px!important}.onb .feat{margin:6px 0}.onb .feat small{font-size:13px;line-height:1.3;display:block}.onb .feat b{font-size:16px}.lock .pad{width:min(260px,100%)}}
 .dots{display:flex;gap:14px;margin:20px 0}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}.dots i.f{background:var(--ink)}
 .lock .pad{width:min(300px,100%)}.lock .pad button{border-radius:50%;aspect-ratio:1;min-height:0;font-size:28px}
 .onb img{width:110px;height:110px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.feat{display:flex;gap:14px;text-align:left;margin:12px 0;width:min(420px,100%)}.feat span{font-size:26px}.feat b{display:block}.feat small{color:var(--muted)}
+.feat{display:flex;gap:14px;text-align:left;margin:12px 0;width:min(420px,100%)}.feat span{font-size:26px}.feat b{display:block}.feat small{color:var(--muted);display:block;line-height:1.35}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;padding:10px 18px;border-radius:14px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:120}
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -290,15 +292,15 @@ V.settings = () => {
       <div class="cell tap" id="exp"><span class="grow">Export backup (.json)</span><span class="muted">›</span></div>
       <div class="cell tap" id="csv"><span class="grow">Export transactions (.csv for Excel)</span><span class="muted">›</span></div>
       <div class="cell tap" id="impRow"><span class="grow">Import backup</span><span class="muted">›</span></div></div>
-    <p class="sub">Everything stays on this phone, offline. Pocket only records — it can't pay or connect to your bank. Export a backup now and then.</p>
+    <p class="sub">Everything stays on this phone, offline. iWallet only records — it can't pay or connect to your bank. Export a backup now and then.</p>
     <div class="group" style="margin-top:18px"><div class="cell tap danger" id="wipe"><span class="grow">Erase all data</span></div></div>
     <textarea id="dump" readonly style="display:none;margin-top:10px;font-size:12px;min-height:120px"></textarea>`;
   $('#cur').onchange = e => { S.settings.currency = e.target.value; save(); toast('Currency set'); };
   $('#th').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.settings.theme = b.dataset.t; save(); applyTheme(); V.settings(); };
   $('#pinRow').onclick = pinSetup;
   $('#mCards').onclick = cardsSheet; $('#mCats').onclick = catsSheet; $('#mRec').onclick = recSheet;
-  $('#exp').onclick = () => download('pocket-backup-' + today() + '.json', JSON.stringify({ app: 'pocket', v: 1, data: S }), 'application/json');
-  $('#csv').onclick = () => { const rows = [['date', 'type', 'amount', 'currency', 'category', 'card', 'to card', 'note']].concat(S.tx.slice().sort(sortTx).map(t => [t.date, { exp: 'expense', inc: 'income', tr: 'transfer' }[t.kind], t.amount, S.settings.currency, t.kind === 'tr' ? '' : catBy(t.cat).name, (cardBy(t.card) || {}).name || '', t.to ? (cardBy(t.to) || {}).name || '' : '', t.note || ''])); download('pocket-transactions-' + today() + '.csv', '﻿' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); };
+  $('#exp').onclick = () => download('iwallet-backup-' + today() + '.json', JSON.stringify({ app: 'pocket', v: 1, data: S }), 'application/json');
+  $('#csv').onclick = () => { const rows = [['date', 'type', 'amount', 'currency', 'category', 'card', 'to card', 'note']].concat(S.tx.slice().sort(sortTx).map(t => [t.date, { exp: 'expense', inc: 'income', tr: 'transfer' }[t.kind], t.amount, S.settings.currency, t.kind === 'tr' ? '' : catBy(t.cat).name, (cardBy(t.card) || {}).name || '', t.to ? (cardBy(t.to) || {}).name || '' : '', t.note || ''])); download('iwallet-transactions-' + today() + '.csv', '﻿' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); };
   $('#impRow').onclick = () => $('#imp').click();
   $('#wipe').onclick = () => sheet('Erase all data?', `<p>Deletes every card, transaction, category and setting on this phone.</p><label for="wt">Type ERASE to confirm</label><input id="wt" autocapitalize="characters"><button class="big" id="wy" style="margin-top:12px;background:var(--red);color:#fff" disabled>Erase everything</button>`, () => { $('#wt').oninput = e => $('#wy').disabled = e.target.value.trim().toUpperCase() !== 'ERASE'; $('#wy').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); }; });
 };
@@ -306,7 +308,7 @@ function download(name, text, type) {
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('Saved ' + name); }
   catch (e) { const d = $('#dump'); if (d) { d.style.display = 'block'; d.value = text; d.select(); } toast('Copy the text below'); }
 }
-$('#imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d.app !== 'pocket' || !d.data || !d.data.cards) throw 0; S = d.data; save(); applyTheme(); toast('Backup restored'); go('wallet'); } catch (x) { toast('Not a Pocket backup file'); } }; r.readAsText(f); };
+$('#imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d.app !== 'pocket' || !d.data || !d.data.cards) throw 0; S = d.data; save(); applyTheme(); toast('Backup restored'); go('wallet'); } catch (x) { toast('Not an iWallet backup file'); } }; r.readAsText(f); };
 
 /* ================= sheets ================= */
 function sheet(title, html, mount) {
@@ -448,7 +450,7 @@ function pinSetup() {
 /* ================= onboarding ================= */
 function onboarding() {
   const el = document.createElement('div'); el.className = 'onb';
-  el.innerHTML = `<img src="icon-512.png" alt=""><h1 style="margin-top:18px">Pocket</h1><p class="sub">The wallet in your pocket — on your phone.</p>
+  el.innerHTML = `<img src="icon-512.png" alt=""><h1 style="margin-top:18px">iWallet</h1><p class="sub">Your wallet — smarter, on your phone.</p>
     <div class="feat"><span>💳</span><div><b>Your cards, like your real wallet</b><small>Each card shows its balance and everything you spent from it.</small></div></div>
     <div class="feat"><span>⚡️</span><div><b>Add a purchase in seconds</b><small>Big number pad, categories, transfers between cards.</small></div></div>
     <div class="feat"><span>📊</span><div><b>Smart insights & budgets</b><small>Where your money goes, monthly budgets and gentle warnings.</small></div></div>
