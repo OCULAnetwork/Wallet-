@@ -134,7 +134,8 @@ nav button svg{width:26px;height:26px}nav button.on{color:var(--blue)}
 window.__errs=[];window.addEventListener('error',function(e){window.__errs.push((e.message||'error')+' @'+(e.lineno||'?'));var b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:#ff3b30;color:#fff;padding:10px 12px;border-radius:12px;font:13px/1.35 -apple-system,sans-serif';document.body.appendChild(b);}b.textContent='iWallet error: '+window.__errs.join(' | ')+' — send a screenshot';});
 </script>
 <script>
-{
+(function () {
+'use strict';
 /* ================= data ================= */
 const KEY = 'pocket_v1', DAY = 86400000;
 const STYLES = { midnight: ['#2c2c2e', '#0b0b0d'], ocean: ['#0a84ff', '#3634a3'], mint: ['#30d158', '#007d6e'], sunset: ['#ff9f0a', '#ff375f'], grape: ['#bf5af2', '#5e5ce6'], gold: ['#d6b45a', '#8a6d1d'], rose: ['#ff7a9a', '#c2185b'], steel: ['#9a9aa0', '#3a3a3c'] };
@@ -474,7 +475,7 @@ go('wallet');
 if (!S.settings.onboarded) onboarding(); else lockNow();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(window._rz); window._rz = setTimeout(() => { if (view === 'wallet' && !$('#scrim')) V.wallet(); }, 200); });
-}
+})();
 </script>
 </body>
 </html>
